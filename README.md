@@ -73,12 +73,3 @@ MyApp12-11.delta
 ## License
 
 MIT
-
-## Releasing (maintainers)
-
-```sh
-npm version patch   # or minor / major: bumps package.json, commits and tags
-git push --follow-tags
-```
-
-The tag triggers `.github/workflows/publish.yml`, which publishes to npm through trusted publishing, with provenance.
