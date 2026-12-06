@@ -1,0 +1,44 @@
+{
+  "name": "@roeybiran/sparkle-releases",
+  "version": "0.1.0",
+  "description": "Serve a Sparkle app's appcast, DMGs and deltas from Cloudflare R2 on an Astro site, and publish releases to the bucket",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./data": "./dist/data.js",
+    "./appcast": "./dist/appcast.js"
+  },
+  "bin": {
+    "sparkle-releases": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "sparkle",
+    "appcast",
+    "astro",
+    "cloudflare",
+    "r2",
+    "macos"
+  ],
+  "author": "Roey Biran",
+  "license": "MIT",
+  "peerDependencies": {
+    "astro": "^7.0.0"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@types/node": "^26.6.11",
+    "astro": "^7.4.14",
+    "typescript": "^7.0.2"
+  }
+}
