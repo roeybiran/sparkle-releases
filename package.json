@@ -1,6 +1,6 @@
 {
   "name": "@roeybiran/sparkle-releases",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Serve a Sparkle app's appcast, DMGs and deltas from Cloudflare R2 on an Astro site, and publish releases to the bucket",
   "type": "module",
   "exports": {
