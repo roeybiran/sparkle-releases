@@ -1,6 +1,6 @@
 // Reads the release files from the R2 bucket bound as RELEASES in the site's
-// wrangler.jsonc. Works in on-demand routes and, when the binding is marked
-// "remote": true, in prerendered pages at build time.
+// cloudflare.config.ts. Works in on-demand routes and, when the binding sets
+// `dev: { remote: true }`, in prerendered pages at build time.
 import { env } from "cloudflare:workers";
 
 export const BINDING = "RELEASES";
@@ -9,7 +9,7 @@ export function getBucket(): R2Bucket {
   const bucket = (env as Record<string, unknown>)[BINDING] as R2Bucket | undefined;
 
   if (!bucket) {
-    throw new Error(`No R2 binding named ${BINDING}. Add it to wrangler.jsonc.`);
+    throw new Error(`No R2 binding named ${BINDING}. Add it to cloudflare.config.ts.`);
   }
 
   return bucket;

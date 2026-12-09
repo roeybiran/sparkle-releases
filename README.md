@@ -10,13 +10,15 @@ Pages stay static: release data is read from the bucket at build time. Only the 
 npm i @roeybiran/sparkle-releases
 ```
 
-Bind the bucket as `RELEASES` in `wrangler.jsonc`. `"remote": true` lets builds and `astro dev` read the real bucket:
+Bind the bucket as `RELEASES` in `cloudflare.config.ts`. `dev: { remote: true }` lets builds and `astro dev` read the real bucket:
 
-```jsonc
-"r2_buckets": [{ "binding": "RELEASES", "bucket_name": "my-app-releases", "remote": true }]
+```ts
+env: {
+  RELEASES: bindings.r2({ name: "my-app-releases", dev: { remote: true } }),
+},
 ```
 
-Add the integration (with `@astrojs/cloudflare` as the adapter):
+Add the integration (with `@astrojs/cloudflare` 15 or later as the adapter):
 
 ```js
 // astro.config.mjs
@@ -56,7 +58,7 @@ Reads happen at build time in prerendered pages, so rebuild the site after each 
 npx sparkle-releases upload <releases-dir> [--bucket <name>] [--dry-run]
 ```
 
-`<releases-dir>` holds what `generate_appcast` produced: `appcast.xml`, the DMGs and deltas, a `<name>.html` release-notes file next to each DMG, and `release-notes.json`. The command uploads the files the local appcast references and the live one does not, then `release-notes.json`, then `appcast.xml` last, so the appcast never points at a missing file. The bucket defaults to the one bound as `RELEASES` in `./wrangler.jsonc`. It uses `npx wrangler`, so log in to Wrangler first.
+`<releases-dir>` holds what `generate_appcast` produced: `appcast.xml`, the DMGs and deltas, a `<name>.html` release-notes file next to each DMG, and `release-notes.json`. The command uploads the files the local appcast references and the live one does not, then `release-notes.json`, then `appcast.xml` last, so the appcast never points at a missing file. The bucket defaults to the one bound as `RELEASES` in `./cloudflare.config.ts` (or `./wrangler.jsonc`). It uses the Cloudflare CLI (`npx cf`), so run `npx cf auth login` first. `cf r2 objects put` accepts files up to 300 MB.
 
 ## Bucket layout
 
